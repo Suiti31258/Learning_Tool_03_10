@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaLearn — Asset Allocation & Factor Design</title>
+  <meta name="description" content="Learn Asset Allocation and Factor Design interactively with AI-powered explanations, live market data, and hands-on simulations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ─── Sidebar ─────────────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">α</div>
+    <div class="brand-text">
+      <span class="brand-name">AlphaLearn</span>
+      <span class="brand-sub">Finance Lab</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#home"       class="nav-item active" data-module="home"       id="nav-home">
+      <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+    </a>
+    <a href="#allocation" class="nav-item"         data-module="allocation" id="nav-allocation">
+      <span class="nav-icon">🏦</span><span class="nav-label">Asset Allocation</span>
+    </a>
+    <a href="#factors"    class="nav-item"         data-module="factors"   id="nav-factors">
+      <span class="nav-icon">📊</span><span class="nav-label">Factor Design</span>
+    </a>
+    <a href="#tutor"      class="nav-item"         data-module="tutor"     id="nav-tutor">
+      <span class="nav-icon">🤖</span><span class="nav-label">AI Tutor</span>
+    </a>
+    <a href="#progress"   class="nav-item"         data-module="progress"  id="nav-progress">
+      <span class="nav-icon">🏆</span><span class="nav-label">Progress</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-xp">
+    <div class="xp-label">
+      <span>XP Level <span id="xp-level">1</span></span>
+      <span id="xp-val">0 / 200 XP</span>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+  </div>
+</aside>
+
+<!-- ─── Main Content ─────────────────────────────────────────────────────── -->
+<main class="main-content" id="main-content">
+  <!-- Module views injected here by JS -->
+</main>
+
+<!-- ─── AI Tutor Drawer ──────────────────────────────────────────────────── -->
+<div class="tutor-fab" id="tutor-fab" title="Ask AI Tutor">
+  <span>🤖</span>
+  <span class="fab-label">Ask AI</span>
+</div>
+
+<div class="tutor-drawer" id="tutor-drawer">
+  <div class="drawer-header">
+    <span>🤖 AI Tutor</span>
+    <button class="drawer-close" id="drawer-close">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-bubble ai">
+      Hi! I'm your AI finance tutor. Ask me anything about asset allocation, factors, or any term you see in the app. 😊
+    </div>
+  </div>
+  <div class="chat-starters">
+    <button class="starter-btn" onclick="quickAsk('What is asset allocation?')">What is asset allocation?</button>
+    <button class="starter-btn" onclick="quickAsk('What is a factor in investing?')">What is a factor?</button>
+    <button class="starter-btn" onclick="quickAsk('What is diversification?')">Diversification?</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Ask anything…" autocomplete="off" />
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<!-- ─── Term Explainer Popup ─────────────────────────────────────────────── -->
+<div class="term-popup" id="term-popup">
+  <div class="term-popup-header">
+    <span id="term-popup-title"></span>
+    <button onclick="closeTermPopup()">✕</button>
+  </div>
+  <div id="term-popup-body" class="term-popup-body"></div>
+</div>
+<div class="term-popup-overlay" id="term-popup-overlay" onclick="closeTermPopup()"></div>
+
+<!-- ─── Toast Notifications ──────────────────────────────────────────────── -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ─── Scripts ──────────────────────────────────────────────────────────── -->
+<script src="/static/modules/asset_allocation.js"></script>
+<script src="/static/modules/factor_design.js"></script>
+<script src="/static/modules/tutor.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>
